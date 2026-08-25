@@ -21,3 +21,6 @@ jobs:
       workers: 2
       reruns: 1
       artifact-name: core-utils
+      enable-garnet: true
+    secrets:
+      GARNET_API_TOKEN: ${{ secrets.GARNET_API_TOKEN }}

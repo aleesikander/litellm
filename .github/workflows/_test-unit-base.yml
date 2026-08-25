@@ -31,6 +31,14 @@ on:
         description: "Unique name for the coverage artifact (must be unique per run)"
         required: true
         type: string
+      enable-garnet:
+        description: "Enable Garnet Runtime Review for this workload"
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      GARNET_API_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -45,6 +53,12 @@ jobs:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
           persist-credentials: false
+
+      - name: Garnet Runtime Review
+        if: ${{ inputs.enable-garnet }}
+        uses: garnet-org/action@3d47f4a9004f7356c980a0e8d420ef5984750e3c # v2.2.0
+        with:
+          api_token: ${{ secrets.GARNET_API_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
