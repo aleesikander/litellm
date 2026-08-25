@@ -138,6 +138,7 @@ def proxy_server_url(
     config_dir = tmp_path_factory.mktemp("mcp_e2e")
     config_path = config_dir / "config.yaml"
     config = yaml.safe_load(CONFIG_TEMPLATE_PATH.read_text())
+    config["mcp_servers"]["math_stdio"]["command"] = sys.executable
     config["mcp_servers"]["math_streamable_http"][
         "url"
     ] = f"{math_streamable_http_server}/mcp"
