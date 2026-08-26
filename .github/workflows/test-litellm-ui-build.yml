@@ -36,4 +36,6 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
         run: npm run build
