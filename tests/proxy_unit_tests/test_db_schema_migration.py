@@ -1,6 +1,7 @@
 import pytest
 import os
 import subprocess
+import sys
 from pathlib import Path
 from pytest_postgresql import factories
 import shutil
@@ -47,12 +48,23 @@ def test_aaaasschema_migration_check(schema_setup, monkeypatch):
 
         # Apply all existing migrations
         subprocess.run(
-            ["prisma", "migrate", "deploy", "--schema", str(schema_path)], check=True
+            [
+                sys.executable,
+                "-m",
+                "prisma",
+                "migrate",
+                "deploy",
+                "--schema",
+                str(schema_path),
+            ],
+            check=True,
         )
 
         # Compare current database state against schema
         diff_result = subprocess.run(
             [
+                sys.executable,
+                "-m",
                 "prisma",
                 "migrate",
                 "diff",
