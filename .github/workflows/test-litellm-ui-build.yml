@@ -20,6 +20,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Garnet Runtime Review
+        uses: garnet-org/action@3d47f4a9004f7356c980a0e8d420ef5984750e3c # v2.2.0
+        with:
+          api_token: ${{ secrets.GARNET_API_TOKEN }}
+
       - name: Setup Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0
         with:
@@ -31,4 +36,6 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
         run: npm run build
