@@ -26,6 +26,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Garnet Runtime Review
+        uses: garnet-org/action@main
+        with:
+          api_token: ${{ secrets.GARNET_API_TOKEN }}
+          jibril_version: v2.17.0-rc.9
+
       - name: Detect relevant changes
         id: changes
         uses: ./.github/actions/detect-changes
